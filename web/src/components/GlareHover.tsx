@@ -1,3 +1,4 @@
+// src/components/GlareHover.tsx
 'use client'
 
 import '../styles/GlareHover.module.css';

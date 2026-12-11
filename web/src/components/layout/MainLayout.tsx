@@ -1,8 +1,9 @@
+// src/components/layout/MainLayout.tsx
 'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { m, AnimatePresence, type Variants } from 'framer-motion';
 import styles from './MainLayout.module.css';
@@ -25,53 +26,87 @@ const navItems = [
 ];
 
 const immersiveRoutes = ['/projects', '/studio'];
+const SPLASH_SESSION_KEY = 'rnawa_splash_shown';
+
+const emptySubscribe = () => () => {};
+
+function subscribeMobile(callback: () => void) {
+  const mql = window.matchMedia('(max-width: 1023px)');
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia('(max-width: 1023px)').matches;
+}
 
 export default function MainLayout({ children }: MainLayoutProps) {
   const currentSidebarWidth = useSidebarWidth();
   const pathname = usePathname();
-  const [isMobile, setIsMobile] = useState(false);
   const { isSidebarOpen, setIsSidebarOpen, isProjectDetailOpen } = useTheme();
 
-  // 🛡️ STATE BANTAIAN: Mengunci layar mutlak saat first launch di localhost
-  const [isLaunching, setIsLaunching] = useState(true);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
+  const isInSanityIframe = useSyncExternalStore(
+    emptySubscribe,
+    () => window.self !== window.top,
+    () => false
+  );
+
+  const isStudio = pathname?.startsWith('/studio');
+
+  // 🛡️ Splash screen hanya muncul sekali per sesi & skip di /studio agar LCP cepat
+  const [isLaunching, setIsLaunching] = useState(!isStudio);
 
   useEffect(() => {
-    // Tahan splash screen selama 1.8 detik di awal boot aplikasi
+    const inIframe = window.self !== window.top;
+    let shouldSkip = Boolean(isStudio || inIframe);
+
+    if (!shouldSkip) {
+      try {
+        if (sessionStorage.getItem(SPLASH_SESSION_KEY)) {
+          shouldSkip = true;
+        } else {
+          sessionStorage.setItem(SPLASH_SESSION_KEY, '1');
+        }
+      } catch {
+        // Abaikan jika sessionStorage diblokir browser
+      }
+    }
+
     const timer = setTimeout(() => {
       setIsLaunching(false);
-    }, 1800);
+    }, shouldSkip ? 0 : 700);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [isStudio]);
 
   const isImmersive = immersiveRoutes.some(route =>
     pathname === route || pathname.startsWith(`${route}/`)
   );
 
-  const isStudio = pathname?.startsWith('/studio');
-
-  // Fix: useMemo biar ga re-calc tiap render
-  const isInSanityIframe = useMemo(() =>
-    typeof window !== 'undefined' && window.self !== window.top
-  , []);
-
   const shouldHideSidebarCompletely = isStudio || isInSanityIframe;
   const shouldShowBackgroundEffect = !isImmersive;
 
   useEffect(() => {
-    const handleResize = () => {
-      const mql = window.matchMedia('(max-width: 1023px)');
-      setIsMobile(mql.matches);
-      if (mql.matches) {
+    const mql = window.matchMedia('(max-width: 1023px)');
+
+    const applySidebarState = (matches: boolean) => {
+      if (matches) {
         setIsSidebarOpen(false);
       } else if (!isImmersive) {
         setIsSidebarOpen(true);
       }
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    // Jalankan sinkronisasi awal secara asynchronous agar tidak memicu cascading render
+    const initTimer = setTimeout(() => applySidebarState(mql.matches), 0);
+
+    const handleChange = (e: MediaQueryListEvent) => applySidebarState(e.matches);
+    mql.addEventListener('change', handleChange);
+    return () => {
+      clearTimeout(initTimer);
+      mql.removeEventListener('change', handleChange);
+    };
   }, [isImmersive, setIsSidebarOpen]);
 
   // Fix: pindah ke luar render, ga recreate tiap frame
@@ -100,7 +135,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       data-immersive={isProjectDetailOpen}
     >
       
-      {/* 🛡️ 1. FIRST LAUNCH APP SPLATCH SCREEN GATES */}
+      {/* 🛡️ 1. FIRST LAUNCH APP SPLASH SCREEN GATE (ONCE PER SESSION) */}
       <AnimatePresence mode="wait">
         {isLaunching && (
           <m.div 
@@ -108,9 +143,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
             initial={{ opacity: 1 }}
             exit={{ 
               opacity: 0,
-              transition: { duration: 0.5, ease: "easeInOut" } 
+              transition: { duration: 0.4, ease: "easeInOut" } 
             }}
-            style={{ zIndex: 10000 }} // Mengunci mutlak di layer paling atas
+            style={{ zIndex: 10000 }}
           >
             <div className={loadingStyles.brandWrapper}>
               
@@ -129,7 +164,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
                 }}
               >
                 <Image 
-                  src="/nawa.webp" 
+                  src={NawaLogo} 
                   alt="Nawa Logo" 
                   width={72} 
                   height={72} 

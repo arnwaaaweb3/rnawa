@@ -1,3 +1,4 @@
+// src/components/DynamicComponents.tsx
 'use client'
 
 import dynamic from 'next/dynamic';
@@ -10,8 +11,4 @@ export const VariableProximity = dynamic(() => import('../components/VariablePro
 export const RotatingText = dynamic(() => import('../components/RotatingText'), {
   ssr: false,
   loading: () => <span>Public Relations Officer</span>,
-});
-
-export const GlareHover = dynamic(() => import('../components/GlareHover'), {
-  ssr: false,
 });

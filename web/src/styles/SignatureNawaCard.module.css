@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%; /* Remove that 25% left nonsense */
+  width: 100%;
 }
 
 .card {
@@ -32,5 +32,3 @@
   flex-direction: column;
   align-items: flex-start;
 }
-
-/* Rest of your styling for .name, .role, .seeMoreLink... */

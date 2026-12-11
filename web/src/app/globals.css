@@ -21,7 +21,8 @@
 }
 
 /* ========== DARK MODE (manual toggle) ========== */
-[data-theme="dark"] {
+[data-theme="dark"],
+.dark {
   --background: #0a0a0a;
   --foreground: #ededed;
   --bg-navy: #050810;
@@ -43,7 +44,7 @@
 /* ========== SYSTEM PREFERENCE FALLBACK ========== */
 /* Hanya jika user belum pernah toggle manual */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:not([data-theme]):not(.dark) {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
@@ -102,7 +103,8 @@ main svg,
 }
 
 /* Dark mode color-scheme hint */
-[data-theme="dark"] {
+[data-theme="dark"],
+.dark {
   color-scheme: dark;
 }
 

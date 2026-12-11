@@ -12,11 +12,12 @@ import VisualEditingComponent from '@/components/VisualEditing';
 import { preload } from 'react-dom';
 import LazyMotionWrapper from '@/components/LazyMotionWrapper';
 
-// Font Optimization
+// Font Optimization (Variable Font)
 const lexend = localFont({
   src: "../../public/fonts/LexendVF.woff2",
   variable: '--font-lexend',
   display: 'swap',
+  preload: true,
 });
 
 // Menggabungkan varian ZT Nature ke dalam satu font-family
@@ -50,6 +51,7 @@ const ztNature = localFont({
   ],
   variable: '--font-zt-nature',
   display: 'swap',
+  preload: false, // Tidak perlu preload semua varian display font agar tidak memblokir font utama
 });
 
 // Metadata SEO
@@ -84,7 +86,7 @@ export const metadata: Metadata = {
     title: 'Nawa | Web3 Portfolio Hub',
     description: 'Web3 & AI Enthusiast Portfolio',
     creator: '@rnawaaaaa',
-    images: ['/profil-nawa.webp'],
+    images: ['/profil-nawa.jpg'],
   },
   robots: {
     index: true,
@@ -120,6 +122,7 @@ export default async function RootLayout({
                   const theme = localStorage.getItem('theme');
                   if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
+                    document.documentElement.setAttribute('data-theme', 'dark');
                   }
                 } catch (e) {}
               })();

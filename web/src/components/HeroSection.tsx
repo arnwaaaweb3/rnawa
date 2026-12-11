@@ -1,7 +1,9 @@
+// src/components/HeroSection.tsx
 'use client'
 
 import { useRef } from 'react';
-import { VariableProximity, RotatingText, GlareHover } from './DynamicComponents';
+import { VariableProximity, RotatingText } from './DynamicComponents';
+import GlareHover from './GlareHover';
 import NavButton from './NavButton';
 import styles from '../app/page.module.css';
 
@@ -10,6 +12,7 @@ const ROTATING_TEXTS = [
   'Web3 Enthusiast',
   'Graphic Designer',
   'AI/ML Enthusiast',
+  'Data Analyst Enthusiast',
 ];
 
 const BUTTON_CONFIGS = [
@@ -36,7 +39,7 @@ export default function HeroSection() {
       </div>
 
       <div className={styles.rotatingTextWrapper}>
-        I&apos;m a&nbsp;
+        I&apos;m a 
         <RotatingText
           texts={ROTATING_TEXTS}
           rotationInterval={3000}
