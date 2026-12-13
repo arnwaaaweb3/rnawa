@@ -1,5 +1,36 @@
 /* src/app/services/page.module.css */
 
+.page {
+  /* Light theme (default) */
+  --svc-text: #171717;
+  --svc-accent: #d6249b;
+  --svc-panel: rgba(255, 255, 255, 0.82);
+  --svc-panel-border: rgba(23, 23, 23, 0.12);
+  --svc-soft: rgba(23, 23, 23, 0.06);
+  --svc-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.35);
+
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  color: var(--svc-text);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(255, 130, 234, 0.18), transparent 60%),
+    radial-gradient(1000px 520px at 100% 0%, rgba(111, 13, 124, 0.12), transparent 55%),
+    linear-gradient(180deg, #fdfcff 0%, #f2ecf7 100%);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+:global(html.dark) .page {
+  --svc-text: #ededed;
+  --svc-accent: #ff2a6d;
+  --svc-panel: rgba(255, 255, 255, 0.05);
+  --svc-panel-border: rgba(255, 255, 255, 0.12);
+  --svc-soft: rgba(255, 255, 255, 0.08);
+  --svc-shadow: 0 20px 50px -20px var(--glow-secondary);
+
+  background: transparent;
+}
+
 .pageWrapper {
   position: relative;
   width: 100%;
@@ -21,6 +52,35 @@
   max-width: 760px;
 }
 
+.heroTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.themeToggleBtn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--svc-text);
+  background: var(--svc-soft);
+  border: 1px solid var(--primary);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.themeToggleBtn:hover {
+  background: var(--svc-panel-border);
+  transform: scale(1.08);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -30,7 +90,7 @@
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--foreground);
+  color: var(--svc-text);
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
   backdrop-filter: blur(10px);
@@ -62,7 +122,7 @@
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.05em;
-  color: var(--foreground);
+  color: var(--svc-text);
 }
 
 .accentText {
@@ -75,7 +135,7 @@
 .heroSubtitle {
   font-size: clamp(0.98rem, 1.4vw, 1.125rem);
   line-height: 1.65;
-  color: var(--foreground);
+  color: var(--svc-text);
   opacity: 0.8;
   max-width: 640px;
 }
@@ -97,7 +157,7 @@
   border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--svc-panel-border);
   background: rgba(10, 15, 28, 0.75);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -259,10 +319,10 @@
   gap: 2.25rem;
   padding: 2.25rem;
   border-radius: 26px;
-  background: color-mix(in srgb, var(--foreground) 4%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: var(--svc-panel);
+  border: 1px solid var(--svc-panel-border);
   backdrop-filter: blur(16px);
-  box-shadow: 0 20px 50px -20px var(--glow-secondary);
+  box-shadow: var(--svc-shadow);
 }
 
 .detailInfo {
@@ -277,7 +337,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--primary);
+  color: var(--svc-accent);
 }
 
 .detailTitle {
@@ -285,13 +345,13 @@
   font-size: clamp(1.5rem, 2.4vw, 2.1rem);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--foreground);
+  color: var(--svc-text);
 }
 
 .detailDescription {
   font-size: 0.98rem;
   line-height: 1.7;
-  color: var(--foreground);
+  color: var(--svc-text);
   opacity: 0.85;
 }
 
@@ -331,7 +391,7 @@
   border-radius: 14px;
   font-size: 0.92rem;
   font-weight: 500;
-  color: var(--foreground);
+  color: var(--svc-text);
   background: transparent;
   border: 1px solid var(--primary);
   transition: background 0.25s ease, border-color 0.25s ease;
@@ -339,7 +399,7 @@
 
 .secondaryCta:hover {
   opacity: 1;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--svc-soft);
   border-color: var(--primary);
 }
 
@@ -347,8 +407,8 @@
 .deliverablesBox {
   padding: 1.6rem;
   border-radius: 20px;
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
-  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: var(--svc-soft);
+  border: 1px solid var(--svc-panel-border);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -361,7 +421,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--foreground);
+  color: var(--svc-text);
 }
 
 .deliverablesList {
@@ -379,11 +439,11 @@
   gap: 0.75rem;
   font-size: 0.94rem;
   line-height: 1.5;
-  color: var(--foreground);
+  color: var(--svc-text);
 }
 
 .checkMark {
-  color: var(--primary);
+  color: var(--svc-accent);
   font-size: 0.95rem;
   line-height: 1.4;
   flex-shrink: 0;
@@ -402,16 +462,16 @@
   padding: clamp(8px, 2.5vw, 10px) clamp(14px, 4vw, 22px);
   font-size: clamp(0.85rem, 2.5vw, 1rem);
   border: 1px solid var(--primary);
-  color: white;
+  color: var(--svc-text);
   border-radius: 1rem;
-  background: rgba(255,255,255,0.08);
+  background: var(--svc-soft);
   cursor: pointer;
   backdrop-filter: blur(6px);
   transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .backButton:hover {
-  background: rgba(255,255,255,0.18);
+  background: var(--svc-panel-border);
   transform: translateX(-2px);
 }
 
