@@ -1,6 +1,8 @@
 // src/components/AnimatedTabs.tsx
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
+import ThemeToggle from "@/components/ui/ThemeToggle";
+import { useTheme } from "@/context/ThemeContext";
 import InstagramTab from './InstagramTab';
 import TwitterTab from './TwitterTab';
 import ThreadsTab from './ThreadsTab';
@@ -15,56 +17,17 @@ import {
   FaLinkedin,
   FaDiscord,
   FaFacebook,
-  FaEnvelope,
-  FaSun,
-  FaMoon
+  FaEnvelope
 } from "react-icons/fa";
 import { SiThreads } from "react-icons/si";
 
 
 const AnimatedTabs: React.FC = () => {
-  // 1. Initialize theme from localStorage ON MOUNT (no effect needed)
   const [activeTab, setActiveTab] = useState<string>("instagram");
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
-  const [mounted, setMounted] = useState(false);
+  const { theme, mounted } = useTheme();
+  const isDarkMode = theme === 'dark';
 
-  // Gunakan useEffect ini KHUSUS untuk sinkronisasi mounted & initial theme
-  useEffect(() => {
-    const initTheme = () => {
-      const storedTheme = localStorage.getItem('theme');
-      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-      if (storedTheme) {
-        setIsDarkMode(storedTheme === 'dark');
-      } else {
-        setIsDarkMode(systemPrefersDark);
-      }
-
-      // Gunakan requestAnimationFrame agar state update tidak dianggap 
-      // sinkron langsung dengan body effect oleh ESLint
-      requestAnimationFrame(() => {
-        setMounted(true);
-      });
-    };
-
-    initTheme();
-  }, []);
-
-  // Effect kedua khusus untuk sinkronisasi ke DOM & LocalStorage
-  useEffect(() => {
-    if (!mounted) return;
-
-    const root = document.documentElement;
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-
-    if (isDarkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [isDarkMode, mounted]);
-
-  // Di bagian return, kita kasih proteksi
+  // Proteksi layout saat mount
   if (!mounted) return null; // Mencegah kedipan layout saat loading awal
 
   // 4. Tab configuration with all components
@@ -137,13 +100,7 @@ const AnimatedTabs: React.FC = () => {
       {/* Main Content Container */}
       <div className={styles.contentContainer} data-theme={isDarkMode ? "dark" : "light"}>
         {/* Theme Toggle Button */}
-        <button
-          className={styles.themeToggleBtn}
-          onClick={() => setIsDarkMode(!isDarkMode)}
-          title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-        >
-          {isDarkMode ? <FaSun size={14} /> : <FaMoon size={14} />}
-        </button>
+        <ThemeToggle className={styles.themeToggleBtn} />
 
         {/* Animated Tab Content */}
         <AnimatePresence mode="wait">
