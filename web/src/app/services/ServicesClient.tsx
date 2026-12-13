@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { m, AnimatePresence } from 'framer-motion';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 import styles from './page.module.css';
 
 export interface ServiceItem {
@@ -114,13 +115,17 @@ export default function ServicesClient() {
     SERVICES_DATA.find((item) => item.id === activeId) ?? SERVICES_DATA[0];
 
   return (
-    <>
+    <div className={styles.page}>
       <div className={styles.pageWrapper}>
       {/* Hero Header */}
       <header className={styles.heroHeader}>
-        <div className={styles.badge}>
-          <span className={styles.badgeDot} />
-          <span>Available for Collaborations &amp; Commissions</span>
+        <div className={styles.heroTopRow}>
+          <div className={styles.badge}>
+            <span className={styles.badgeDot} />
+            <span>Available for Collaborations &amp; Commissions</span>
+          </div>
+
+          <ThemeToggle className={styles.themeToggleBtn} />
         </div>
 
         <h1 className={styles.heroTitle}>
@@ -250,6 +255,6 @@ export default function ServicesClient() {
           ← Back
         </button>
       </div>
-    </>
+    </div>
   );
 }
