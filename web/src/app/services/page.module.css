@@ -1,0 +1,460 @@
+/* src/app/services/page.module.css */
+
+.pageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  z-index: 1;
+}
+
+/* ========== HERO HEADER ========== */
+.heroHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 760px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+.heroTitle {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: var(--foreground);
+}
+
+.accentText {
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--third));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroSubtitle {
+  font-size: clamp(0.98rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--foreground);
+  opacity: 0.8;
+  max-width: 640px;
+}
+
+/* ========== BENTO GRID ========== */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+}
+
+.serviceCard {
+  position: relative;
+  isolation: isolate;
+  contain: layout paint;
+  grid-column: span 2;
+  min-height: 290px;
+  max-height: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 15, 28, 0.75);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+  outline: none;
+}
+
+.featuredCard {
+  grid-column: span 3;
+  min-height: 320px;
+  max-height: 380px;
+}
+
+.serviceCard:hover,
+.serviceCard:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 14px 36px -10px var(--glow-primary);
+}
+
+.activeCard {
+  border: 1.5px solid var(--primary);
+  box-shadow:
+    0 0 0 1px var(--primary),
+    0 18px 42px -12px var(--glow-primary);
+}
+
+/* Background Image & Gradient Overlay */
+.cardBgWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cardBgImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  filter: brightness(0.72) saturate(1.1);
+}
+
+.serviceCard:hover .cardBgImage,
+.activeCard .cardBgImage {
+  transform: scale(1.05);
+  filter: brightness(0.82) saturate(1.2);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 16, 0.25) 0%,
+    rgba(5, 8, 16, 0.68) 52%,
+    rgba(5, 8, 16, 0.94) 100%
+  );
+  z-index: 1;
+}
+
+/* Foreground Card Content */
+.cardContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: #ffffff;
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.serviceNumber {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: rgba(5, 8, 16, 0.65);
+  border: 1px solid var(--primary);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.serviceCategory {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.cardBottomRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cardTitle {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.cardTagline {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.tagPill {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.22rem 0.65rem;
+  border-radius: 8px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+/* ========== SELECTED SERVICE DETAIL PANEL ========== */
+.detailSection {
+  width: 100%;
+}
+
+.detailCard {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.25rem;
+  padding: 2.25rem;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--foreground) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px -20px var(--glow-secondary);
+}
+
+.detailInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.detailEyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.detailTitle {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+
+.detailDescription {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--foreground);
+  opacity: 0.85;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 8px 24px -6px var(--glow-primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+}
+
+.primaryCta:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px var(--glow-primary);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--foreground);
+  background: transparent;
+  border: 1px solid var(--primary);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.secondaryCta:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+}
+
+/* Deliverables Box */
+.deliverablesBox {
+  padding: 1.6rem;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.deliverablesHeading {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.deliverablesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.deliverableItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.checkMark {
+  color: var(--primary);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* ========== BACK BUTTON (sama persis dengan /connect) ========== */
+.backButtonWrapper {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  padding: clamp(20px, 5vw, 40px);
+  z-index: 11;
+}
+
+.backButton {
+  padding: clamp(8px, 2.5vw, 10px) clamp(14px, 4vw, 22px);
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  border: 1px solid var(--primary);
+  color: white;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.backButton:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateX(-2px);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1100px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .serviceCard,
+  .featuredCard {
+    grid-column: span 1;
+    min-height: 280px;
+  }
+
+  .serviceCard:last-child {
+    grid-column: span 2;
+  }
+
+  .detailCard {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .pageWrapper {
+    padding: 5.5rem 1.25rem 4rem;
+    gap: 2.25rem;
+  }
+
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceCard,
+  .featuredCard,
+  .serviceCard:last-child {
+    grid-column: span 1;
+    min-height: 250px;
+  }
+
+  .detailCard {
+    padding: 1.5rem;
+  }
+}

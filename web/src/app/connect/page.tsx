@@ -28,7 +28,6 @@ const ConnectPage: React.FC = () => {
 
     const layoutRoot = document.querySelector('[class*="layoutRoot"]');
     if (!layoutRoot) return;
-
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.type === "attributes" && mutation.attributeName === "data-sidebar") {

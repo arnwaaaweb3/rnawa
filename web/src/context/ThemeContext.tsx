@@ -2,7 +2,6 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-
 type Theme = 'light' | 'dark';
 
 type ThemeContextType = {
@@ -30,8 +29,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   // 2. Efek buat inisialisasi (Cuma jalan sekali pas mount)
   useEffect(() => {
     const saved = localStorage.getItem('theme') as Theme | null;
-    
-    // Biar ESLint nggak ngamuk "cascading", kita cek dulu
+  
     // Kalau emang beda sama default ('light'), baru kita update
     if (saved && saved !== theme) {
       setThemeState(saved);
@@ -84,6 +82,6 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 
 export const useTheme = () => {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme kudu neng jero ThemeProvider');
+  if (!ctx) throw new Error('useTheme must be inside in ThemeProvider');
   return ctx;
 };
