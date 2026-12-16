@@ -1,5 +1,4 @@
 // src/sanity/lib/queries.ts
-
 // 1. PROJECTS_QUERY - Tarik displayType dan rapikan struktur image
 export const PROJECTS_QUERY = `*[_type == "portfolioItem"] | order(publishedAt desc) {
   _id,
@@ -8,11 +7,16 @@ export const PROJECTS_QUERY = `*[_type == "portfolioItem"] | order(publishedAt d
   projectStatus,
   "slug": slug.current,
   "projectUrl": projectUrl,
+  "websiteUrl": websiteUrl,
   "coverImage": {
     "asset": coverImage.asset->{ _id, url },
     "alt": coverImage.alt
   },
   "mainCategory": mainCategory->{
+    title,
+    "slug": slug.current
+  },
+  "outputCategory": outputCategory->{
     title,
     "slug": slug.current
   },
@@ -30,6 +34,7 @@ export const PROJECT_DETAIL_QUERY = `*[_type == "portfolioItem" && slug.current 
   projectStatus,
   description,
   youtubeId,
+  websiteUrl,
   githubRepo,
   enableExplorer,
   imageOrientation,
@@ -57,6 +62,6 @@ export const DOCS_QUERY = `*[_type == "documentation"]{
   description,
   "imageUrl": mainImage.asset->url,
   "categoryTitle": category->title,
-  "categorySlug": category->slug.current
+  "categorySlug": category->slug.current,
   "color": category->color
 }`;

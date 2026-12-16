@@ -33,8 +33,24 @@ export const ProjectDetailPanel = ({ project, onClose, onMediaTypeClick }: Panel
     ? project.pdfFile
     : project.pdfFile?.asset?.url;
 
+  // Logic buat nentuin source Website (prioritas websiteUrl, fallback ke projectUrl)
+  const resolvedWebsiteUrl = project.websiteUrl || project.projectUrl;
+
   // Flag buat mode FULL VIEW GITHUB (KIRI)
   const isGithubFullView = !!(project.enableExplorer && project.githubRepo && project.displayType === 'github');
+
+  // Flag apakah ada media di sisi kiri yang perlu dirender
+  const hasLeftMedia = Boolean(
+    project.youtubeId ||
+    project.posterImage ||
+    pdfUrl ||
+    isGithubFullView ||
+    project.displayType === 'feeds' ||
+    (project.displayType === 'website' && resolvedWebsiteUrl)
+  );
+
+  // URL tombol CTA utama di panel kanan
+  const liveProjectHref = project.projectUrl || project.websiteUrl;
 
   return (
     <AnimatePresence mode="wait">
@@ -47,7 +63,7 @@ export const ProjectDetailPanel = ({ project, onClose, onMediaTypeClick }: Panel
         onClick={onClose}
       >
         {/* 1. CONTAINER MEDIA / GITHUB EXPLORER (KIRI) */}
-        {(project.youtubeId || project.posterImage || pdfUrl || isGithubFullView || project.displayType === 'feeds') && (
+        {hasLeftMedia && (
           <m.div
             key={isGithubFullView ? "github-view" : "media-view"}
             initial={{ opacity: 0, scale: 0.95 }}
@@ -63,8 +79,8 @@ export const ProjectDetailPanel = ({ project, onClose, onMediaTypeClick }: Panel
               </div>
             ) : (
               <>
-                {/* VIDEO HANDLER */}
-                {project.displayType === 'video' && project.youtubeId && (
+                {/* VIDEO & STORIES HANDLER */}
+                {(project.displayType === 'video' || project.displayType === 'stories') && project.youtubeId && (
                   <iframe
                     src={`https://www.youtube.com/embed/${project.youtubeId}`}
                     title="Project Video"
@@ -98,6 +114,27 @@ export const ProjectDetailPanel = ({ project, onClose, onMediaTypeClick }: Panel
                     <iframe src={`${pdfUrl}#toolbar=0`} className={styles.pdfFrame} title="Project PDF" />
                     <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className={styles.downloadPdfBtn}>
                       Open PDF in New Tab ↗
+                    </a>
+                  </div>
+                )}
+
+                {/* WEBSITE HANDLER */}
+                {project.displayType === 'website' && resolvedWebsiteUrl && (
+                  <div className={styles.pdfContainer}>
+                    <iframe
+                      src={resolvedWebsiteUrl}
+                      title={`${project.title} Live Website`}
+                      className={styles.pdfFrame}
+                      loading="lazy"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                    />
+                    <a
+                      href={resolvedWebsiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.downloadPdfBtn}
+                    >
+                      Open Website in New Tab ↗
                     </a>
                   </div>
                 )}
@@ -141,9 +178,9 @@ export const ProjectDetailPanel = ({ project, onClose, onMediaTypeClick }: Panel
 
           <h2 className={styles.panelTitle}>{project.title}</h2>
 
-          {project.projectUrl && (
+          {liveProjectHref && (
             <a
-              href={project.projectUrl}
+              href={liveProjectHref}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaDetailLinkButton}

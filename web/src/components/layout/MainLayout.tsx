@@ -163,13 +163,14 @@ export default function MainLayout({ children }: MainLayoutProps) {
                   ease: "easeInOut" 
                 }}
               >
-                <Image 
-                  src={NawaLogo} 
-                  alt="Nawa Logo" 
-                  width={72} 
-                  height={72} 
-                  className={loadingStyles.logoImage} 
-                  priority 
+                <Image
+                  src={NawaLogo}
+                  alt="Nawa Logo"
+                  width={72}
+                  height={72}
+                  className={loadingStyles.logoImage}
+                  priority
+                  unoptimized
                 />
               </m.div>
 
@@ -236,7 +237,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
             </button>
 
             <div className={styles.logoWrapper}>
-              <Image src={NawaLogo} alt="Nawa Logo" className={styles.logo} width={80} height={80} priority />
+              <Image src={NawaLogo} alt="Nawa Logo" className={styles.logo} width={80} height={80} priority unoptimized />
             </div>
 
             <p className={styles.navHeader}>Menu</p>

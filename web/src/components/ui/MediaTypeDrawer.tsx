@@ -1,8 +1,19 @@
+// src/components/ui/MediaTypeDrawer.tsx
 'use client'
 
 import { useState } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
-import { MdFolder, MdClose, MdVideoLibrary, MdPictureAsPdf, MdImage, MdCode, MdViewCarousel } from 'react-icons/md'
+import {
+  MdFolder,
+  MdClose,
+  MdVideoLibrary,
+  MdPictureAsPdf,
+  MdImage,
+  MdCode,
+  MdViewCarousel,
+  MdLanguage,
+  MdAutoStories,
+} from 'react-icons/md'
 import styles from './MediaTypeDrawer.module.css'
 import { useTheme } from '@/context/ThemeContext'
 
@@ -10,11 +21,11 @@ import { useTheme } from '@/context/ThemeContext'
 // Types
 // =========================
 
-export type MediaType = 'all' | 'video' | 'poster' | 'pdf' | 'github' | 'feeds'
+export type MediaType = 'all' | 'video' | 'poster' | 'pdf' | 'github' | 'feeds' | 'website' | 'stories'
 
 interface MediaTypeDrawerProps {
-  activeMediaType: MediaType // Hapus null, ganti jadi MediaType
-  onMediaTypeChange: (type: MediaType) => void // Hapus null
+  activeMediaType: MediaType
+  onMediaTypeChange: (type: MediaType) => void
 }
 
 // =========================
@@ -26,12 +37,14 @@ const MEDIA_TYPES: {
   value: MediaType
   icon: React.ReactNode
 }[] = [
-    { label: 'Video', value: 'video', icon: <MdVideoLibrary size={18} /> },
-    { label: 'PDF', value: 'pdf', icon: <MdPictureAsPdf size={18} /> },
-    { label: 'Poster', value: 'poster', icon: <MdImage size={18} /> },
-    { label: 'Repo', value: 'github', icon: <MdCode size={18} /> },
-    { label: 'Feeds', value: 'feeds', icon: <MdViewCarousel size={18} /> },
-  ]
+  { label: 'Video', value: 'video', icon: <MdVideoLibrary size={18} /> },
+  { label: 'PDF', value: 'pdf', icon: <MdPictureAsPdf size={18} /> },
+  { label: 'Poster', value: 'poster', icon: <MdImage size={18} /> },
+  { label: 'Repo', value: 'github', icon: <MdCode size={18} /> },
+  { label: 'Feeds', value: 'feeds', icon: <MdViewCarousel size={18} /> },
+  { label: 'Stories', value: 'stories', icon: <MdAutoStories size={18} /> },
+  { label: 'Website', value: 'website', icon: <MdLanguage size={18} /> },
+]
 
 // =========================
 // Component
@@ -48,8 +61,9 @@ export const MediaTypeDrawer = ({
   // Styles
   // =========================
 
-  const drawerClass = `${styles.drawerWrapper} ${mounted && darkMode ? styles.darkModeActive : ''
-    }`
+  const drawerClass = `${styles.drawerWrapper} ${
+    mounted && darkMode ? styles.darkModeActive : ''
+  }`
 
   // =========================
   // Render
@@ -58,9 +72,10 @@ export const MediaTypeDrawer = ({
   return (
     <div className={drawerClass}>
       {/* Trigger Button */}
-      < m.button
-        className={`${styles.drawerTrigger} ${isDrawerOpen ? styles.triggerActive : ''
-          }`}
+      <m.button
+        className={`${styles.drawerTrigger} ${
+          isDrawerOpen ? styles.triggerActive : ''
+        }`}
         onClick={() => setIsDrawerOpen(!isDrawerOpen)}
         whileHover={{ scale: 1 }}
         whileTap={{ scale: 0.95 }}
@@ -83,9 +98,10 @@ export const MediaTypeDrawer = ({
             <div className={styles.drawerContent}>
               {/* Reset Filter */}
               <m.button
-                onClick={() => onMediaTypeChange('all')} // Kirim 'all'
-                className={`${styles.categoryTab} ${activeMediaType === 'all' ? styles.activeCategory : ''
-                  }`}
+                onClick={() => onMediaTypeChange('all')}
+                className={`${styles.categoryTab} ${
+                  activeMediaType === 'all' ? styles.activeCategory : ''
+                }`}
               >
                 <span className={styles.categoryTabText}>ALL</span>
               </m.button>
@@ -95,8 +111,9 @@ export const MediaTypeDrawer = ({
                 <m.button
                   key={media.value}
                   onClick={() => onMediaTypeChange(media.value)}
-                  className={`${styles.categoryTab} ${activeMediaType === media.value ? styles.activeCategory : ''
-                    }`}
+                  className={`${styles.categoryTab} ${
+                    activeMediaType === media.value ? styles.activeCategory : ''
+                  }`}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >

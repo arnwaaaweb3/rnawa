@@ -18,7 +18,7 @@ export interface SanityFile {
 }
 
 // Tambahkan type DisplayType
-export type DisplayType = 'video' | 'poster' | 'pdf' | 'github' | 'feeds';
+export type DisplayType = 'video' | 'poster' | 'pdf' | 'github' | 'feeds' | 'website' | 'stories';
 export type MediaFilterType = 'all' | DisplayType;
 
 export interface Project {
@@ -40,6 +40,7 @@ export interface Project {
   
   description?: PortableTextBlock[];
   youtubeId?: string;
+  websiteUrl?: string;
   githubRepo?: string;
   enableExplorer?: boolean;
   displayType: DisplayType;

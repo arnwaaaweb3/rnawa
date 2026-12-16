@@ -3,6 +3,7 @@
 import { m, LazyMotion, domAnimation, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import NawaLogo from '../../public/nawa.webp';
 import styles from './loading.module.css';
 
 export default function Loading() {
@@ -43,13 +44,14 @@ export default function Loading() {
                   ease: "easeInOut" 
                 }}
               >
-                <Image 
-                  src="/nawa.webp"
-                  alt="Nawa Logo" 
+                <Image
+                  src={NawaLogo}
+                  alt="Nawa Logo"
                   width={72}
                   height={72}
                   className={styles.logoImage}
                   priority
+                  unoptimized
                 />
               </m.div>
 

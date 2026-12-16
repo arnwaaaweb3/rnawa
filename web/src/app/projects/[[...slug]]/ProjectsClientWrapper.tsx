@@ -1,3 +1,4 @@
+// src/app/projects/[[...slug]]/ProjectsClientWrapper.tsx
 'use client';
 
 import { useState, useEffect } from 'react';

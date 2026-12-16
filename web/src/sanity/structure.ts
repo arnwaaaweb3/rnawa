@@ -162,6 +162,22 @@ export const structure: StructureResolver = (S) =>
                             .title('Poster Projects')
                             .filter('_type == "portfolioItem" && displayType == "poster"')
                         ),
+
+                      S.listItem()
+                        .title('Website')
+                        .child(
+                          S.documentTypeList('portfolioItem')
+                            .title('Website Projects')
+                            .filter('_type == "portfolioItem" && displayType == "website"')
+                        ),
+
+                      S.listItem()
+                        .title('Social Media Stories')
+                        .child(
+                          S.documentTypeList('portfolioItem')
+                            .title('Stories Projects')
+                            .filter('_type == "portfolioItem" && displayType == "stories"')
+                        ),
                     ])
                 ),
 

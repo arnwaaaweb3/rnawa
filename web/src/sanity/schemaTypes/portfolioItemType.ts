@@ -1,3 +1,4 @@
+// src/sanity/schemaTypes/portfolioItemType.ts
 import { defineField, defineType } from 'sanity'
 import { CaseIcon } from '@sanity/icons'
 
@@ -96,6 +97,8 @@ export default defineType({
           { title: 'PDF', value: 'pdf' },
           { title: 'Repo', value: 'github' },
           { title: 'Feeds', value: 'feeds'},
+          { title: 'Website', value: 'website' },
+          { title: 'Stories', value: 'stories' },
         ],
         layout: 'radio',
       },
@@ -191,15 +194,42 @@ export default defineType({
       type: 'string',
       description: 'Paste your unique YouTube video ID here. (Example: sCssw_-MTZI)',
       hidden: ({ document }) =>
-        !(document?.displayType === 'video' || document?.outputType === 'video'),
+        !(
+          document?.displayType === 'video' ||
+          document?.displayType === 'stories' ||
+          document?.outputType === 'video'
+        ),
       validation: (Rule) =>
         Rule.custom((value, context) => {
           if (
             (context.document?.displayType === 'video' ||
+              context.document?.displayType === 'stories' ||
               context.document?.outputType === 'video') &&
             !value
           ) {
             return 'YouTube ID is required when display type is Video'
+          }
+          return true
+        }),
+    }),
+
+    defineField({
+      name: 'websiteUrl',
+      title: 'Website URL',
+      type: 'url',
+      description: 'Paste your live website URL here. (Example: https://rnawa.vercel.app)',
+      hidden: ({ document }) =>
+        !(document?.displayType === 'website' || document?.outputType === 'website'),
+      validation: (Rule) =>
+        Rule.uri({
+          scheme: ['http', 'https'],
+        }).custom((value, context) => {
+          if (
+            (context.document?.displayType === 'website' ||
+              context.document?.outputType === 'website') &&
+            !value
+          ) {
+            return 'Website URL is required when display type is Website'
           }
           return true
         }),
