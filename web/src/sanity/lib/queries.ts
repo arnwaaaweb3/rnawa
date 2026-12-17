@@ -1,6 +1,6 @@
 // src/sanity/lib/queries.ts
 // 1. PROJECTS_QUERY - Tarik displayType dan rapikan struktur image
-export const PROJECTS_QUERY = `*[_type == "portfolioItem"] | order(publishedAt desc) {
+export const PROJECTS_QUERY = `*[_type == "portfolioItem"] | order(_createdAt desc) {
   _id,
   title,
   displayType,
@@ -14,15 +14,18 @@ export const PROJECTS_QUERY = `*[_type == "portfolioItem"] | order(publishedAt d
   },
   "mainCategory": mainCategory->{
     title,
-    "slug": slug.current
+    "slug": slug.current,
+    type
   },
   "outputCategory": outputCategory->{
     title,
-    "slug": slug.current
+    "slug": slug.current,
+    type
   },
   "categories": categories[]->{
     title,
-    "slug": slug.current
+    "slug": slug.current,
+    type
   }
 }`;
 
@@ -40,6 +43,7 @@ export const PROJECT_DETAIL_QUERY = `*[_type == "portfolioItem" && slug.current 
   imageOrientation,
   projectUrl,
   "slug": slug.current,
+  "imageUrl": coverImage.asset->url,
   "coverImage": {
     "asset": coverImage.asset->{ _id, url },
     "alt": coverImage.alt
@@ -49,8 +53,9 @@ export const PROJECT_DETAIL_QUERY = `*[_type == "portfolioItem" && slug.current 
     "asset": posterImage.asset->{ _id, url, metadata { dimensions } },
     "alt": posterImage.alt
   },
-  "mainCategory": mainCategory->{ title, "slug": slug.current },
-  "outputCategory": outputCategory->{ title, "slug": slug.current },
+  "mainCategory": mainCategory->{ title, "slug": slug.current, type },
+  "outputCategory": outputCategory->{ title, "slug": slug.current, type },
+  "categories": categories[]->{ title, "slug": slug.current, type },
   "relatedJournal": relatedJournal[]->{ title, "slug": slug.current }
 }`;
 

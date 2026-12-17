@@ -1,10 +1,13 @@
 // src/app/projects/[[...slug]]/PortableTextComponents.tsx
+import type { ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus, vs } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import styles from '@/app/projects/[[...slug]]/styles/PortableTextComponents.module.css';
 import { SanityCodeValue } from './types';
 import { useTheme } from '@/context/ThemeContext';
+
+const ALLOWED_SCHEMES = ['http:', 'https:', 'mailto:'];
 
 const CodeBlock = ({ value }: { value: SanityCodeValue }) => {
   const { darkMode, mounted } = useTheme();
@@ -42,5 +45,26 @@ const CodeBlock = ({ value }: { value: SanityCodeValue }) => {
 export const portableTextComponents = {
   types: {
     codeBlock: CodeBlock,
+  },
+  marks: {
+    link: ({ value, children }: { value?: { href?: string }; children: ReactNode }) => {
+      const href = value?.href ?? '';
+      let safe = '';
+
+      try {
+        const url = new URL(href, 'https://rnawa.vercel.app');
+        safe = ALLOWED_SCHEMES.includes(url.protocol) ? url.href : '';
+      } catch {
+        safe = '';
+      }
+
+      if (!safe) return <>{children}</>;
+
+      return (
+        <a href={safe} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      );
+    },
   },
 };

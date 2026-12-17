@@ -16,7 +16,6 @@
   border-right: 4px solid #0a0a0a;
   box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
   transition: box-shadow 0.3s ease, border-color 0.4s ease, background-color 0.4s ease;
-  will-change: transform, opacity;
   transform-origin: center center;
 }
 
@@ -44,10 +43,11 @@
   position: absolute;
   bottom: -50%;
   left: -60%;
-  width: 400px;
-  height: 400px;
+  width: 260px;
+  height: 260px;
   border-radius: 25%;
-  filter: blur(45px);
+  filter: blur(32px);
+  contain: paint;
   opacity: 0.4;
   z-index: 0;
   pointer-events: none;
@@ -161,7 +161,7 @@
   padding: 10px;
   border-radius: 12px;
   font-weight: 600;
-  font-family: 'Lexend', sans-serif;
+  font-family: var(--font-lexend), sans-serif;
   cursor: pointer;
   color: #0f0f0f;
   transition: all 0.25s ease;

@@ -41,9 +41,15 @@ function getMobileSnapshot() {
 }
 
 export default function MainLayout({ children }: MainLayoutProps) {
-  const currentSidebarWidth = useSidebarWidth();
+  const rawSidebarWidth = useSidebarWidth();
   const pathname = usePathname();
   const { isSidebarOpen, setIsSidebarOpen, isProjectDetailOpen } = useTheme();
+
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
   const isInSanityIframe = useSyncExternalStore(
@@ -51,6 +57,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
     () => window.self !== window.top,
     () => false
   );
+
+  const currentSidebarWidth = isHydrated ? rawSidebarWidth : 250;
 
   const isStudio = pathname?.startsWith('/studio');
 
@@ -259,6 +267,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
         className={`${styles.mainContent} ${isImmersive ? styles.immersiveContent : ''}`}
         style={{ marginLeft: mainMargin, width: mainWidth }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        suppressHydrationWarning
       >
         {children}
       </m.main>

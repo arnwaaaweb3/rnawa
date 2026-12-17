@@ -6,10 +6,9 @@ import MainLayout from '../components/layout/MainLayout';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { SanityLive } from '@/sanity/lib/live';
-import { draftMode } from 'next/headers';
+import { draftMode, headers } from 'next/headers';
 import { DisableDraftMode } from '@/components/DisableDraftMode';
 import VisualEditingComponent from '@/components/VisualEditing';
-import { preload } from 'react-dom';
 import LazyMotionWrapper from '@/components/LazyMotionWrapper';
 
 // Font Optimization (Variable Font)
@@ -94,27 +93,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({ 
+export default async function RootLayout({
   children,
-}: Readonly<{ 
-  children: React.ReactNode 
+}: Readonly<{
+  children: React.ReactNode
 }>) {
   const { isEnabled: isDraftMode } = await draftMode();
-
-  // Preload aset gambar utama agar LCP lebih cepat
-  preload('/services.webp', { as: 'image' });
-  preload('/connect.webp', { as: 'image' });
-  preload('/docs.webp', { as: 'image' });
-  preload('/projects.webp', { as: 'image' });
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
 
   return (
-    <html 
-      lang="en" 
-      className={`${lexend.variable} ${ztNature.variable}`} 
+    <html
+      lang="en"
+      className={`${lexend.variable} ${ztNature.variable}`}
       suppressHydrationWarning
-    > 
+    >
       <head>
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -123,6 +118,8 @@ export default async function RootLayout({
                   if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                     document.documentElement.setAttribute('data-theme', 'dark');
+                  } else if (theme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
                   }
                 } catch (e) {}
               })();
@@ -130,7 +127,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased"> 
+      <body className="antialiased">
         <ThemeProvider>
           <LazyMotionWrapper>
             <MainLayout>

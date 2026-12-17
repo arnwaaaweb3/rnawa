@@ -1,3 +1,4 @@
+// next.config.ts
 import { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -21,7 +22,15 @@ const nextConfig: NextConfig = {
                     },
                     {
                         key: 'X-XSS-Protection',
-                        value: '1; mode=block', // Mengaktifkan filter XSS bawaan pada browser-browser modern
+                        value: '0', // Standar modern: matikan legacy XSS auditor yang rentan dieksploitasi
+                    },
+                    {
+                        key: 'Strict-Transport-Security',
+                        value: 'max-age=63072000; includeSubDomains; preload', // Memaksa koneksi HTTPS (HSTS)
+                    },
+                    {
+                        key: 'Permissions-Policy',
+                        value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()', // Batasi fitur browser sensitif
                     },
                 ],
             },

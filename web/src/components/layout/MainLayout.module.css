@@ -95,7 +95,7 @@
     linear-gradient(to bottom, white 1px, transparent 1px);
   mask-size: 50px 50px;
   
-  /* Tempo diperlambat jadi  20 detik */
+  /* Tempo diperlambat jadi 20 detik */
   animation: sweepWave 20s infinite ease-in-out; 
   pointer-events: none;
   will-change: background-position; /* Hint untuk browser agar optimasi GPU */
@@ -185,7 +185,7 @@
   font-size: 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  font-family: 'Lexend', sans-serif;
+  font-family: var(--font-lexend), sans-serif;
   margin-top: 1.25rem;
   font-weight: 600;
 }
@@ -225,7 +225,7 @@
   font-size: 1.25rem;
   font-weight: 600;
   text-decoration: none;
-  font-family: 'Lexend', sans-serif;
+  font-family: var(--font-lexend), sans-serif;
   color: #e6edf3;
   position: relative;
   z-index: 1;

@@ -1,3 +1,4 @@
+/* src/app/projects/[[...slug]]/styles/ProjectsClientWrapper.module.css */
 /* =========================
    ROOT / PAGE
 ========================= */
@@ -11,7 +12,8 @@
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.darkModeActive {
+.darkModeActive,
+:global(html.dark) .mainBackground {
   background: #0a0a0a;
   color: #ffffff;
 }
@@ -57,7 +59,8 @@
   white-space: nowrap;
 }
 
-.darkModeActive .floatingTooltip {
+.darkModeActive .floatingTooltip,
+:global(html.dark) .floatingTooltip {
   background: linear-gradient(
     90deg,
     #190b61 65%,
@@ -79,7 +82,8 @@
   border-color: transparent transparent transparent #0a0a0a;
 }
 
-.darkModeActive .floatingTooltip::after {
+.darkModeActive .floatingTooltip::after,
+:global(html.dark) .floatingTooltip::after {
   border-color: transparent transparent transparent #ff85e5;
 }
 
@@ -301,7 +305,8 @@
 /* =========================
    DARK MODE SUPPORT
 ========================= */
-.darkModeActive .filterTooltip {
+.darkModeActive .filterTooltip,
+:global(html.dark) .filterTooltip {
   background: linear-gradient(
     90deg,
     #190b61 65%,
@@ -312,11 +317,13 @@
   color: #ffffff;
 }
 
-.darkModeActive .filterTooltip::after {
+.darkModeActive .filterTooltip::after,
+:global(html.dark) .filterTooltip::after {
   border-color: transparent #ff85e5 transparent transparent;
 }
 
-.darkModeActive .filterToggleBtn {
+.darkModeActive .filterToggleBtn,
+:global(html.dark) .filterToggleBtn {
   background: linear-gradient(
     90deg,
     #190b61 65%,
@@ -329,13 +336,15 @@
   border-right-color: #ffffff;
 }
 
-.darkModeActive .filterToggleBtn.isOpen {
+.darkModeActive .filterToggleBtn.isOpen,
+:global(html.dark) .filterToggleBtn.isOpen {
   background: #ffffff;
   color: #190b61;
   border-color: #ffffff;
 }
 
-.darkModeActive .filterToggleBtn::before {
+.darkModeActive .filterToggleBtn::before,
+:global(html.dark) .filterToggleBtn::before {
   background: linear-gradient(
     90deg,
     transparent,
@@ -345,24 +354,28 @@
   );
 }
 
-.darkModeActive .filterToggleBtn:hover {
+.darkModeActive .filterToggleBtn:hover,
+:global(html.dark) .filterToggleBtn:hover {
   color: #190b61;
   border-color: #ffffff;
   background: #ffffff;
 }
 
-.darkModeActive .filterToggleBtn:active {
+.darkModeActive .filterToggleBtn:active,
+:global(html.dark) .filterToggleBtn:active {
   background: #f1f1f1;
   color: #190b61;
 }
 
-.darkModeActive .backButton {
+.darkModeActive .backButton,
+:global(html.dark) .backButton {
   background: #0f0f0f;
   border-color: #ff85e5;
   color: #ffffff;
 }
 
-.darkModeActive .backButton::before {
+.darkModeActive .backButton::before,
+:global(html.dark) .backButton::before {
   background: linear-gradient(
     90deg,
     transparent,
@@ -371,14 +384,16 @@
   );
 }
 
-.darkModeActive .backButton:hover {
+.darkModeActive .backButton:hover,
+:global(html.dark) .backButton:hover {
   background: #ff85e5;
   color: #0f0f0f;
   border-color: #0a0a0a;
 }
 
 /* --- DARK MODE ACTIVE --- */
-.darkModeActive .backButton:active {
+.darkModeActive .backButton:active,
+:global(html.dark) .backButton:active {
   background: #ffffff; /* Putih */
   color: #0a0a0a;
   border-color: #0a0a0a;
@@ -389,12 +404,27 @@
 ========================= */
 
 @media (max-width: 768px) {
-  .projectGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .filterTooltip {
+    left: 0;
+    top: calc(100% + 8px);
+  }
+
+  .filterTooltip::after {
+    top: auto;
+    bottom: 100%;
+    right: auto;
+    left: 24px;
+    border-width: 8px 8px 0 8px;
+    border-color: #0a0a0a transparent transparent transparent;
+  }
+
+  .darkModeActive .filterTooltip::after,
+  :global(html.dark) .filterTooltip::after {
+    border-color: #ff85e5 transparent transparent transparent;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .mainBackground {
     padding: 1rem;
   }

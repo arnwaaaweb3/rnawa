@@ -5,15 +5,15 @@ import { m, AnimatePresence } from 'framer-motion';
 import styles from './CategoryBar.module.css';
 import { clsx } from 'clsx';
 import { MediaTypeDrawer, type MediaType } from './MediaTypeDrawer';
-import { StatusDrawer, type ProjectStatus } from './StatusDrawer'; // Import ini!
+import { StatusDrawer, type ProjectStatus } from './StatusDrawer';
 import { useTheme } from '@/context/ThemeContext';
 import { useState } from 'react';
 
 interface CategoryBarProps {
   activeCategory: MediaType;
   onSelectCategory: (category: MediaType) => void;
-  activeStatus: ProjectStatus; // Tambahin ini di interface
-  onSelectStatus: (status: ProjectStatus) => void; // Dan ini
+  activeStatus: ProjectStatus;
+  onSelectStatus: (status: ProjectStatus) => void;
   isOpen: boolean;
   className?: string;
 }
@@ -28,7 +28,7 @@ export default function CategoryBar({
 }: CategoryBarProps) {
   const { theme } = useTheme();
   const [showMediaTooltip, setShowMediaTooltip] = useState(false);
-  const [showStatusTooltip, setShowStatusTooltip] = useState(false); // Tooltip baru buat status
+  const [showStatusTooltip, setShowStatusTooltip] = useState(false);
 
   return (
     <AnimatePresence>
@@ -46,39 +46,44 @@ export default function CategoryBar({
           )}
         >
           <div className={styles.contentWrapper}>
-            {/* SECTION 2 MEDIA TYPE */}
+            {/* SECTION 1: PROJECT STATUS */}
             <div className={styles.section}>
-              <h3 className={styles.title}>Category :</h3>
-              {/* SECTION 1 PROJECT STATUS */}
-              <div className={styles.section}>
-                <div
-                  className={styles.drawerWrapper}
-                  onMouseEnter={() => setShowStatusTooltip(true)}
-                  onMouseLeave={() => setShowStatusTooltip(false)}
-                >
-                  <StatusDrawer
-                    activeStatus={activeStatus}
-                    onStatusChange={onSelectStatus}
-                  />
+              <div
+                className={styles.drawerWrapper}
+                onMouseEnter={() => setShowStatusTooltip(true)}
+                onMouseLeave={() => setShowStatusTooltip(false)}
+                onFocus={() => setShowStatusTooltip(true)}
+                onBlur={() => setShowStatusTooltip(false)}
+              >
+                <StatusDrawer
+                  activeStatus={activeStatus}
+                  onStatusChange={onSelectStatus}
+                />
 
-                  <AnimatePresence>
-                    {showStatusTooltip && (
-                      <m.div
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -10 }}
-                        className={styles.categoryTooltip}
-                      >
-                        Filter by project status
-                      </m.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                <AnimatePresence>
+                  {showStatusTooltip && (
+                    <m.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -10 }}
+                      className={styles.categoryTooltip}
+                    >
+                      Filter by project status
+                    </m.div>
+                  )}
+                </AnimatePresence>
               </div>
+            </div>
+
+            {/* SECTION 2: MEDIA TYPE */}
+            <div className={styles.section}>
+              <h2 className={styles.title}>Category :</h2>
               <div
                 className={styles.drawerWrapper}
                 onMouseEnter={() => setShowMediaTooltip(true)}
                 onMouseLeave={() => setShowMediaTooltip(false)}
+                onFocus={() => setShowMediaTooltip(true)}
+                onBlur={() => setShowMediaTooltip(false)}
               >
                 <MediaTypeDrawer
                   activeMediaType={activeCategory}
