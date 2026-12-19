@@ -7,6 +7,7 @@ import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { SanityLive } from '@/sanity/lib/live';
 import { draftMode, headers } from 'next/headers';
+import { Suspense } from 'react';
 import { DisableDraftMode } from '@/components/DisableDraftMode';
 import VisualEditingComponent from '@/components/VisualEditing';
 import LazyMotionWrapper from '@/components/LazyMotionWrapper';
@@ -110,6 +111,7 @@ export default async function RootLayout({
       <head>
         <script
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -138,8 +140,10 @@ export default async function RootLayout({
                   <DisableDraftMode />
                 </>
               )}
-              <SanityLive />
             </MainLayout>
+            <Suspense fallback={null}>
+              <SanityLive />
+            </Suspense>
           </LazyMotionWrapper>
         </ThemeProvider>
       </body>

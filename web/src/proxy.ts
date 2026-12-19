@@ -1,15 +1,15 @@
-// src/middleware.ts
+// src/proxy.ts
 import { NextResponse, type NextRequest } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
   const csp = [
     `default-src 'self'`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
     `style-src 'self' 'unsafe-inline'`,
-    `img-src 'self' data: blob: https://cdn.sanity.io`,
+    `img-src 'self' data: blob: https://cdn.sanity.io https://raw.githubusercontent.com`,
     `media-src 'self' https://cdn.sanity.io`,
-    `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com`,
+    `frame-src 'self' https://cdn.sanity.io https://www.youtube.com https://www.youtube-nocookie.com`,
     `connect-src 'self' https://*.api.sanity.io https://*.apicdn.sanity.io https://api.github.com`,
     `font-src 'self' data:`,
     `object-src 'none'`,
@@ -39,4 +39,3 @@ export const config = {
     },
   ],
 };
-

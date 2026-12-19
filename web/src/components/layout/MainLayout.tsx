@@ -10,7 +10,6 @@ import styles from './MainLayout.module.css';
 import loadingStyles from '../../app/loading.module.css';
 import { useTheme } from '@/context/ThemeContext';
 import RealTimeClock from "../RealTimeClock";
-import NawaLogo from '../../../public/nawa.webp';
 import { useSidebarWidth } from '../../hooks/useSidebarWidth';
 
 interface MainLayoutProps {
@@ -160,9 +159,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
               {/* Logo nawa.webp dengan breathing transition animation */}
               <m.div 
                 className={loadingStyles.logoContainer}
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 1, scale: 0.97 }}
                 animate={{ 
-                  opacity: [0.6, 1, 0.6],
+                  opacity: [0.7, 1, 0.7],
                   scale: [0.97, 1, 0.97]
                 }}
                 transition={{ 
@@ -172,7 +171,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
                 }}
               >
                 <Image
-                  src={NawaLogo}
+                  src="/nawa.webp"
                   alt="Nawa Logo"
                   width={72}
                   height={72}
@@ -245,7 +244,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
             </button>
 
             <div className={styles.logoWrapper}>
-              <Image src={NawaLogo} alt="Nawa Logo" className={styles.logo} width={80} height={80} priority unoptimized />
+              <Image src="/nawa.webp" alt="Nawa Logo" className={styles.logo} width={80} height={80} priority unoptimized />
             </div>
 
             <p className={styles.navHeader}>Menu</p>
